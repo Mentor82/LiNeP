@@ -42,3 +42,16 @@ python -m pytest -q
 The repository is licensed under Apache-2.0. V0.1 and V0.2 protocol semantics
 remain explicitly versioned and are not wire-compatible merely because both use
 UDP and TCP reference planes.
+
+### Receiver compatibility candidate 0.2.1
+
+This combines the typed VISION/DECISION aggregate CAPS decoder with
+`TrunkSession` (lease, SESSION_BIND, SL1 and EMBED). Keep consumers pinned to
+the full Git commit or to the exact wheel SHA256; a copied `linep/` directory
+does not record provenance. No runtime profile is advertised by installing
+this SDK, and receiving DECISION descriptors does not implement DECISION inference.
+
+The compatibility tests cover pre-#28 four-boolean and current five-boolean
+layouts, absent/VISION/DECISION/mixed positional tails (including Pfad A),
+malformed counts, truncated frames and trailing bytes. CAPS frames must have
+exact declared length; future wire extensions require an explicit decoder update.

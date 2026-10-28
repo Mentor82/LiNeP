@@ -1003,7 +1003,7 @@ def decode_capabilities(data: bytes) -> Optional[CapabilitiesEnvelope]:
     is_auth = (hdr.flags & LINEP_V02_FLAG_AUTHENTICATED) != 0
     auth_ext_len = LINEP_V02_AUTH_EXTENSION_SIZE if is_auth else 0
 
-    if len(data) < (LINEP_V02_HEADER_SIZE + auth_ext_len + hdr.payload_len):
+    if len(data) != (LINEP_V02_HEADER_SIZE + auth_ext_len + hdr.payload_len):
         return None
 
     payload = data[LINEP_V02_HEADER_SIZE + auth_ext_len : LINEP_V02_HEADER_SIZE + auth_ext_len + hdr.payload_len]

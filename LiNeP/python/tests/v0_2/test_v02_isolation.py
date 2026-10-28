@@ -26,7 +26,7 @@ import sys
 import linep
 assert 'linep._cabi' not in sys.modules, '_cabi should not be eagerly loaded by import linep!'
 assert 'cffi' not in sys.modules, 'cffi should not be eagerly loaded by import linep!'
-assert linep.__version__ == '0.2.0'
+assert linep.__version__ == '0.2.1'
 # Accessing pure Python constants also does not trigger native loading
 assert linep.MsgType.HEARTBEAT == 1
 assert 'linep._cabi' not in sys.modules, 'Constants should not load native library!'
