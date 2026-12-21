@@ -41,7 +41,7 @@ def linep_module():
 
 def test_import_and_version(linep_module):
     assert hasattr(linep_module, "__version__")
-    assert linep_module.__version__ == "0.2.0"
+    assert linep_module.__version__ == "0.2.1"
 
 
 def test_crc8_is_stable(linep_module):
