@@ -18,7 +18,7 @@ from typing import Any
 
 from linep import v0_2 as v0_2
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 _LEGACY_MODULES = {
     "constants": "linep.constants",
